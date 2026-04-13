@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vantage Media Consulting | High-Converting Landing Pages & Websites</title>
+  <meta name="description" content="We build high-converting landing pages and professional websites that turn visitors into clients. Get your free strategy call today." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green:       #1B7A3E;
+      --green-dark:  #124F29;
+      --green-light: #23A355;
+      --gold:        #C8A84B;
+      --gold-light:  #E2C06A;
+      --gold-dark:   #9B7E32;
+      --black:       #080B09;
+      --dark:        #0F1410;
+      --dark2:       #161D18;
+      --gray:        #8A9490;
+      --light:       #F4F6F4;
+      --white:       #FFFFFF;
+      --radius:      12px;
+      --shadow:      0 20px 60px rgba(0,0,0,.45);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ─── SCROLLBAR ─────────────────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ─── NAV ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(8,11,9,.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(200,168,75,.15);
+      transition: all .3s ease;
+    }
+    nav.scrolled {
+      padding: 12px 6%;
+      background: rgba(8,11,9,.97);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    /* Chevron logo mark */
+    .logo-mark {
+      width: 38px; height: 32px;
+      position: relative; flex-shrink: 0;
+    }
+    .logo-mark svg { width: 100%; height: 100%; }
+    .nav-logo-text {
+      display: flex; flex-direction: column; line-height: 1.15;
+    }
+    .nav-logo-text span:first-child {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800; font-size: 1.05rem;
+      letter-spacing: .06em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .nav-logo-text span:last-child {
+      font-size: .62rem; letter-spacing: .22em;
+      text-transform: uppercase; color: var(--gold);
+      font-weight: 500;
+    }
+    .nav-cta {
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: var(--black);
+      padding: 10px 26px; border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: .8rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none;
+      transition: all .3s ease;
+      border: none; cursor: pointer;
+    }
+    .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(200,168,75,.4); }
+
+    /* ─── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      position: relative; overflow: hidden;
+      padding: 120px 6% 80px;
+    }
+    /* Background image */
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        linear-gradient(135deg, rgba(8,11,9,.92) 0%, rgba(15,20,16,.82) 50%, rgba(8,11,9,.96) 100%),
+        url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1600&q=80') center/cover no-repeat;
+    }
+    /* Diagonal accent */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, transparent 55%, rgba(27,122,62,.18) 100%);
+    }
+    /* Gold line accent */
+    .hero-line {
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 700px;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(200,168,75,.12);
+      border: 1px solid rgba(200,168,75,.35);
+      padding: 7px 18px; border-radius: 100px;
+      font-size: .75rem; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--gold);
+      font-weight: 600; margin-bottom: 28px;
+    }
+    .hero-badge::before {
+      content: ''; width: 6px; height: 6px;
+      background: var(--gold); border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+    @keyframes pulse {
+      0%,100% { opacity: 1; transform: scale(1); }
+      50%      { opacity: .4; transform: scale(1.3); }
+    }
+    .hero h1 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      margin-bottom: 24px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.1rem; color: rgba(255,255,255,.72);
+      max-width: 560px; margin-bottom: 42px; line-height: 1.75;
+    }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: var(--black);
+      padding: 16px 36px; border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800; font-size: .88rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: all .3s ease;
+      box-shadow: 0 0 0 0 rgba(200,168,75,0);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(200,168,75,.45);
+    }
+    .btn-secondary {
+      background: transparent;
+      color: var(--white);
+      padding: 16px 36px; border-radius: 4px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: .88rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; border: 1px solid rgba(255,255,255,.25);
+      cursor: pointer; transition: all .3s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--gold); color: var(--gold);
+      transform: translateY(-3px);
+    }
+    /* Stats row */
+    .hero-stats {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
+      display: flex; gap: 0;
+      border-top: 1px solid rgba(200,168,75,.15);
+    }
+    .stat {
+      flex: 1; padding: 24px 6%;
+      border-right: 1px solid rgba(200,168,75,.1);
+      background: rgba(8,11,9,.7); backdrop-filter: blur(8px);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 2rem; font-weight: 900;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: block;
+    }
+    .stat-label { font-size: .78rem; color: var(--gray); letter-spacing: .06em; }
+
+    /* ─── SECTION UTILITIES ─────────────────────────────────────── */
+    section { padding: 100px 6%; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: .72rem; letter-spacing: .2em;
+      text-transform: uppercase; color: var(--gold);
+      font-weight: 700; margin-bottom: 16px;
+    }
+    .section-label::before, .section-label::after {
+      content: ''; flex: 1; height: 1px; background: var(--gold); opacity: .4;
+      width: 30px;
+    }
+    h2.section-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800; line-height: 1.15; margin-bottom: 16px;
+    }
+    h2.section-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .section-sub {
+      color: rgba(255,255,255,.6); max-width: 560px; font-size: 1rem; line-height: 1.75;
+    }
+    .text-center { text-align: center; }
+    .text-center .section-sub { margin: 0 auto; }
+
+    /* Gold divider */
+    .divider {
+      width: 60px; height: 3px;
+      background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+      border-radius: 2px; margin: 20px 0 32px;
+    }
+    .text-center .divider { margin: 20px auto 32px; }
+
+    /* ─── SERVICES ──────────────────────────────────────────────── */
+    .services { background: var(--dark); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px; margin-top: 60px;
+    }
+    .service-card {
+      background: var(--dark2);
+      border: 1px solid rgba(200,168,75,.1);
+      border-radius: var(--radius);
+      padding: 36px 30px;
+      transition: all .35s ease;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .35s ease;
+    }
+    .service-card:hover { transform: translateY(-8px); border-color: rgba(200,168,75,.3); }
+    .service-card:hover::before { transform: scaleX(1); }
+    .service-icon {
+      width: 54px; height: 54px;
+      background: linear-gradient(135deg, rgba(27,122,62,.25), rgba(200,168,75,.15));
+      border: 1px solid rgba(200,168,75,.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 22px; font-size: 1.5rem;
+    }
+    .service-card h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.1rem; font-weight: 700;
+      margin-bottom: 12px; color: var(--white);
+    }
+    .service-card p { font-size: .9rem; color: var(--gray); line-height: 1.7; }
+    .service-tag {
+      display: inline-block; margin-top: 18px;
+      font-size: .7rem; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* ─── PROCESS ───────────────────────────────────────────────── */
+    .process { background: var(--black); }
+    .process-wrap {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; margin-top: 60px;
+    }
+    .process-img {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+    }
+    .process-img img {
+      width: 100%; height: 480px; object-fit: cover; display: block;
+      border-radius: var(--radius);
+    }
+    .process-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: var(--radius);
+      border: 1px solid rgba(200,168,75,.25);
+      pointer-events: none;
+    }
+    /* floating badge on image */
+    .img-badge {
+      position: absolute; bottom: 24px; left: 24px;
+      background: rgba(8,11,9,.9); backdrop-filter: blur(12px);
+      border: 1px solid rgba(200,168,75,.3);
+      border-radius: 10px; padding: 16px 20px;
+    }
+    .img-badge strong {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.5rem; font-weight: 900; color: var(--gold);
+      display: block;
+    }
+    .img-badge span { font-size: .78rem; color: var(--gray); }
+
+    .steps { display: flex; flex-direction: column; gap: 28px; }
+    .step {
+      display: flex; gap: 20px; align-items: flex-start;
+    }
+    .step-num {
+      flex-shrink: 0; width: 44px; height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900; font-size: .85rem; color: var(--black);
+    }
+    .step-body h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .step-body p { font-size: .88rem; color: var(--gray); line-height: 1.65; }
+
+    /* ─── WHY US ────────────────────────────────────────────────── */
+    .whyus { background: var(--dark); }
+    .whyus-inner {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center; margin-top: 60px;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 20px; }
+    .why-item {
+      display: flex; gap: 16px; align-items: flex-start;
+      background: var(--dark2);
+      border: 1px solid rgba(200,168,75,.08);
+      border-radius: var(--radius); padding: 22px 20px;
+      transition: border-color .3s ease;
+    }
+    .why-item:hover { border-color: rgba(200,168,75,.3); }
+    .why-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(27,122,62,.3), rgba(200,168,75,.15));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .why-item h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: .95rem; margin-bottom: 5px;
+    }
+    .why-item p { font-size: .84rem; color: var(--gray); line-height: 1.6; }
+    .whyus-img {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+    }
+    .whyus-img img {
+      width: 100%; height: 520px; object-fit: cover; border-radius: var(--radius);
+    }
+    .whyus-img::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 60%, rgba(8,11,9,.9));
+      border-radius: var(--radius);
+    }
+    /* Green accent bar */
+    .whyus-img::before {
+      content: '';
+      position: absolute; right: 0; top: 0; bottom: 0;
+      width: 4px;
+      background: linear-gradient(to bottom, transparent, var(--green), transparent);
+      z-index: 1;
+    }
+
+    /* ─── PORTFOLIO ─────────────────────────────────────────────── */
+    .portfolio { background: var(--black); }
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 20px;
+      margin-top: 60px;
+    }
+    .portfolio-item {
+      position: relative; border-radius: var(--radius);
+      overflow: hidden; cursor: pointer;
+    }
+    .portfolio-item:first-child {
+      grid-row: 1 / 3;
+    }
+    .portfolio-item img {
+      width: 100%; height: 260px; object-fit: cover;
+      display: block; transition: transform .5s ease;
+    }
+    .portfolio-item:first-child img { height: 100%; }
+    .portfolio-item:hover img { transform: scale(1.06); }
+    .portfolio-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(8,11,9,.92) 0%, rgba(8,11,9,.2) 60%, transparent 100%);
+      display: flex; align-items: flex-end; padding: 24px;
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .portfolio-item:hover .portfolio-overlay { opacity: 1; }
+    .portfolio-info h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: 1rem; margin-bottom: 4px;
+    }
+    .portfolio-info span { font-size: .78rem; color: var(--gold); }
+    /* border accent */
+    .portfolio-item::after {
+      content: '';
+      position: absolute; inset: 0;
+      border: 1px solid rgba(200,168,75,.2);
+      border-radius: var(--radius); pointer-events: none;
+      opacity: 0; transition: opacity .35s ease;
+    }
+    .portfolio-item:hover::after { opacity: 1; }
+
+    /* ─── TESTIMONIALS ──────────────────────────────────────────── */
+    .testimonials { background: var(--dark); }
+    .testi-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px; margin-top: 60px;
+    }
+    .testi-card {
+      background: var(--dark2);
+      border: 1px solid rgba(200,168,75,.1);
+      border-radius: var(--radius); padding: 32px 28px;
+      position: relative; transition: all .3s ease;
+    }
+    .testi-card:hover { border-color: rgba(200,168,75,.3); transform: translateY(-4px); }
+    .testi-stars { color: var(--gold); font-size: 1rem; margin-bottom: 18px; letter-spacing: 2px; }
+    .testi-quote {
+      font-size: .95rem; color: rgba(255,255,255,.8);
+      line-height: 1.75; margin-bottom: 24px; font-style: italic;
+    }
+    .testi-quote::before { content: '\201C'; font-size: 2rem; color: var(--gold); line-height: 0; vertical-align: -.4em; margin-right: 4px; }
+    .testi-author { display: flex; align-items: center; gap: 14px; }
+    .testi-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green-dark), var(--gold-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Montserrat', sans-serif; font-weight: 800;
+      font-size: .9rem; color: var(--white); flex-shrink: 0;
+    }
+    .testi-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: .9rem; display: block;
+    }
+    .testi-role { font-size: .78rem; color: var(--gold); }
+
+    /* ─── FORM SECTION ──────────────────────────────────────────── */
+    .contact {
+      background: var(--black);
+      position: relative; overflow: hidden;
+    }
+    .contact::before {
+      content: '';
+      position: absolute; top: -200px; right: -200px;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(27,122,62,.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact::after {
+      content: '';
+      position: absolute; bottom: -200px; left: -200px;
+      width: 500px; height: 500px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,168,75,.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .contact-inner {
+      display: grid; grid-template-columns: 1fr 1.1fr;
+      gap: 80px; align-items: center; position: relative; z-index: 1;
+    }
+    .contact-info h2 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-weight: 900; line-height: 1.15; margin-bottom: 20px;
+    }
+    .contact-info h2 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .contact-info p {
+      color: rgba(255,255,255,.65); font-size: .95rem;
+      line-height: 1.75; margin-bottom: 36px;
+    }
+    .contact-points { display: flex; flex-direction: column; gap: 16px; }
+    .contact-point {
+      display: flex; align-items: center; gap: 14px;
+      font-size: .9rem; color: rgba(255,255,255,.8);
+    }
+    .contact-point-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border-radius: 8px;
+      background: rgba(200,168,75,.12);
+      border: 1px solid rgba(200,168,75,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* FORM */
+    .form-wrap {
+      background: var(--dark2);
+      border: 1px solid rgba(200,168,75,.18);
+      border-radius: 16px; padding: 44px 40px;
+      box-shadow: 0 30px 80px rgba(0,0,0,.5);
+    }
+    .form-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem; font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .form-sub { font-size: .85rem; color: var(--gray); margin-bottom: 30px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 8px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: .75rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(200,168,75,.18);
+      border-radius: 8px; padding: 13px 16px;
+      color: var(--white); font-family: 'Inter', sans-serif;
+      font-size: .92rem; outline: none;
+      transition: border-color .25s ease, background .25s ease;
+      appearance: none; -webkit-appearance: none;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      background: rgba(200,168,75,.06);
+    }
+    .form-group input::placeholder,
+    .form-group textarea::placeholder { color: rgba(255,255,255,.25); }
+    .form-group select { cursor: pointer; }
+    .form-group select option { background: #1a1a1a; color: var(--white); }
+    .form-group textarea { resize: none; height: 110px; }
+    .form-submit {
+      width: 100%; margin-top: 10px;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: var(--black);
+      padding: 16px; border-radius: 8px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800; font-size: .88rem;
+      letter-spacing: .12em; text-transform: uppercase;
+      border: none; cursor: pointer;
+      transition: all .3s ease;
+    }
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(200,168,75,.45);
+    }
+    .form-disclaimer {
+      text-align: center; margin-top: 14px;
+      font-size: .75rem; color: rgba(255,255,255,.35);
+    }
+
+    /* Success state */
+    .form-success {
+      display: none; text-align: center; padding: 40px 20px;
+    }
+    .form-success .check {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--green), var(--green-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem; margin: 0 auto 20px;
+    }
+    .form-success h3 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem; font-weight: 800; margin-bottom: 10px;
+    }
+    .form-success p { color: var(--gray); font-size: .9rem; }
+
+    /* ─── FOOTER ────────────────────────────────────────────────── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid rgba(200,168,75,.12);
+      padding: 60px 6% 30px;
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 60px; margin-bottom: 50px;
+    }
+    .footer-brand p {
+      font-size: .88rem; color: var(--gray);
+      line-height: 1.75; margin-top: 16px; max-width: 300px;
+    }
+    .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700; font-size: .85rem;
+      letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      color: var(--gray); text-decoration: none;
+      font-size: .88rem; transition: color .25s ease;
+    }
+    .footer-col ul li a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex; align-items: center; justify-content: space-between;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.07);
+      font-size: .8rem; color: rgba(255,255,255,.3);
+      flex-wrap: wrap; gap: 12px;
+    }
+    .footer-bottom span em {
+      font-style: normal; color: var(--gold);
+    }
+
+    /* ─── ANIMATIONS ─────────────────────────────────────────────── */
+    .fade-up {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .fade-up.visible {
+      opacity: 1; transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .process-wrap, .whyus-inner, .contact-inner { grid-template-columns: 1fr; gap: 50px; }
+      .process-img, .whyus-img { display: none; }
+      .portfolio-grid { grid-template-columns: 1fr 1fr; }
+      .portfolio-item:first-child { grid-row: auto; }
+      .portfolio-item img { height: 220px; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      section { padding: 70px 5%; }
+      .hero { padding: 100px 5% 140px; }
+      .hero-stats { position: relative; flex-direction: column; margin-top: 50px; }
+      .stat { border-right: none; border-top: 1px solid rgba(200,168,75,.1); }
+      .stat:first-child { border-top: none; }
+      .form-wrap { padding: 30px 22px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .portfolio-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 36px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <a href="#" class="nav-logo">
+      <!-- Chevron logo mark -->
+      <div class="logo-mark">
+        <svg viewBox="0 0 60 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Top green layer -->
+          <polygon points="4,4 56,4 38,22 22,22" fill="#1B7A3E"/>
+          <!-- Middle gold layer -->
+          <polygon points="10,10 50,10 38,22 22,22" fill="#C8A84B" opacity=".9"/>
+          <!-- Bottom black chevron -->
+          <polygon points="22,22 38,22 30,48" fill="#0A0A0A"/>
+          <polygon points="22,22 38,22 30,40" fill="#1B1B1B"/>
+        </svg>
+      </div>
+      <div class="nav-logo-text">
+        <span>Vantage Media</span>
+        <span>Consulting</span>
+      </div>
+    </a>
+    <a href="#contact" class="nav-cta">Get Free Strategy Call</a>
+  </nav>
+
+  <!-- ─── HERO ──────────────────────────────────────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-line"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Trusted by Growing Businesses</div>
+      <h1>We Build Landing Pages That <em>Actually Convert</em></h1>
+      <p>Stop losing leads to outdated websites. Vantage Media Consulting designs high-performance landing pages and full websites that turn your ad spend into real revenue — fast.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Claim Your Free Strategy Call</a>
+        <a href="#services" class="btn-secondary">See What We Offer</a>
+      </div>
+    </div>
+    <!-- Stats -->
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-num">3×</span>
+        <span class="stat-label">Average Conversion Lift</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">200+</span>
+        <span class="stat-label">Pages Launched</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">48hr</span>
+        <span class="stat-label">Turnaround Available</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Client Satisfaction</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ──────────────────────────────────────────────────── -->
+  <section class="services" id="services">
+    <div class="text-center">
+      <div class="section-label">What We Do</div>
+      <h2 class="section-title">Solutions Built to <em>Drive Results</em></h2>
+      <div class="divider"></div>
+      <p class="section-sub">We combine design strategy with conversion psychology to build pages that move the needle on your business.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up">
+        <div class="service-icon">🚀</div>
+        <h3>High-Converting Landing Pages</h3>
+        <p>Purpose-built pages engineered for your ad campaigns. Every element — copy, layout, CTA — is optimized to convert cold traffic into warm leads.</p>
+        <span class="service-tag">→ Perfect for Paid Ads</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🌐</div>
+        <h3>Full Website Design & Build</h3>
+        <p>From strategy to launch, we design and develop complete, professional websites that position your brand as the authority in your market.</p>
+        <span class="service-tag">→ Custom & Scalable</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">⚡</div>
+        <h3>Website Upgrades & Redesigns</h3>
+        <p>Already have a site but it's underperforming? We audit, redesign, and optimize your existing web presence for maximum impact and speed.</p>
+        <span class="service-tag">→ Fast ROI</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">📊</div>
+        <h3>Conversion Rate Optimization</h3>
+        <p>We analyze your funnel, identify drop-off points, and implement targeted changes backed by data — so more visitors become paying customers.</p>
+        <span class="service-tag">→ Data-Driven</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🎯</div>
+        <h3>Ad-Ready Funnel Pages</h3>
+        <p>Google, Meta, TikTok — we build compliant, lightning-fast funnel pages designed to maximize your ROAS and reduce cost-per-lead immediately.</p>
+        <span class="service-tag">→ Ad Platform Optimized</span>
+      </div>
+      <div class="service-card fade-up">
+        <div class="service-icon">🔧</div>
+        <h3>Maintenance & Support</h3>
+        <p>Ongoing updates, performance monitoring, and priority support so your digital presence stays sharp, secure, and always converting.</p>
+        <span class="service-tag">→ Peace of Mind</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PROCESS ────────────────────────────────────────────────────── -->
+  <section class="process" id="process">
+    <div class="process-wrap">
+      <div>
+        <div class="section-label">How It Works</div>
+        <h2 class="section-title">From Strategy to <em>Live in Days</em></h2>
+        <div class="divider"></div>
+        <p class="section-sub" style="margin-bottom:40px;">Our proven 4-step process is designed to get results fast without cutting corners on quality.</p>
+        <div class="steps">
+          <div class="step fade-up">
+            <div class="step-num">01</div>
+            <div class="step-body">
+              <h4>Discovery Strategy Call</h4>
+              <p>We learn your business, goals, target audience, and current pain points. No cookie-cutter solutions — everything starts with your unique situation.</p>
+            </div>
+          </div>
+          <div class="step fade-up">
+            <div class="step-num">02</div>
+            <div class="step-body">
+              <h4>Design & Copy Creation</h4>
+              <p>Our team crafts compelling copy and a conversion-focused design that speaks directly to your audience and aligns with your brand identity.</p>
+            </div>
+          </div>
+          <div class="step fade-up">
+            <div class="step-num">03</div>
+            <div class="step-body">
+              <h4>Build & Quality Test</h4>
+              <p>We develop your page with clean code, mobile-first responsiveness, and blazing-fast load times — then test everything before it goes live.</p>
+            </div>
+          </div>
+          <div class="step fade-up">
+            <div class="step-num">04</div>
+            <div class="step-body">
+              <h4>Launch & Optimize</h4>
+              <p>Go live and start capturing leads. We monitor performance and make data-driven tweaks to continuously improve your conversion rate.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="process-img fade-up">
+        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80" alt="Strategy session" />
+        <div class="img-badge">
+          <strong>48hrs</strong>
+          <span>Average first draft delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WHY US ─────────────────────────────────────────────────────── -->
+  <section class="whyus" id="about">
+    <div class="whyus-inner">
+      <div class="whyus-img fade-up">
+        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&q=80" alt="Professional team working" />
+      </div>
+      <div>
+        <div class="section-label">Why Vantage</div>
+        <h2 class="section-title">The Vantage <em>Advantage</em></h2>
+        <div class="divider"></div>
+        <p class="section-sub" style="margin-bottom:36px;">We're not just a design agency. We're growth partners who understand that every dollar you spend on ads needs a page worthy of converting it.</p>
+        <div class="why-list">
+          <div class="why-item fade-up">
+            <div class="why-icon">🎯</div>
+            <div>
+              <h4>Conversion-First Mindset</h4>
+              <p>Every design decision is made with one goal: turning your visitors into leads and customers.</p>
+            </div>
+          </div>
+          <div class="why-item fade-up">
+            <div class="why-icon">⚡</div>
+            <div>
+              <h4>Speed Without Sacrifice</h4>
+              <p>We move fast because we know time costs money — but never at the expense of quality or performance.</p>
+            </div>
+          </div>
+          <div class="why-item fade-up">
+            <div class="why-icon">💰</div>
+            <div>
+              <h4>ROI-Focused Approach</h4>
+              <p>We tie everything back to your revenue. A beautiful page that doesn't convert is a failed page.</p>
+            </div>
+          </div>
+          <div class="why-item fade-up">
+            <div class="why-icon">🤝</div>
+            <div>
+              <h4>Transparent Partnership</h4>
+              <p>No jargon, no runaround. You'll always know exactly what we're doing and why — with full visibility into the process.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── PORTFOLIO ──────────────────────────────────────────────────── -->
+  <section class="portfolio" id="work">
+    <div class="text-center">
+      <div class="section-label">Our Work</div>
+      <h2 class="section-title">Pages That <em>Perform</em></h2>
+      <div class="divider"></div>
+      <p class="section-sub">A snapshot of the results we've driven for businesses across industries.</p>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item fade-up">
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Real estate landing page" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <h4>Real Estate Lead Gen</h4>
+            <span>+247% Lead Volume Increase</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item fade-up">
+        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80" alt="Healthcare landing page" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <h4>Medical Practice Site</h4>
+            <span>+180% New Patient Bookings</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item fade-up">
+        <img src="https://images.unsplash.com/photo-1600880292089-90a7e086ee0c?w=800&q=80" alt="Law firm website" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <h4>Law Firm Funnel Page</h4>
+            <span>62% Lower Cost Per Lead</span>
+          </div>
+        </div>
+      </div>
+      <div class="portfolio-item fade-up">
+        <img src="https://images.unsplash.com/photo-1556742031-c6961e8560b0?w=800&q=80" alt="E-commerce store" />
+        <div class="portfolio-overlay">
+          <div class="portfolio-info">
+            <h4>E-Commerce Store Redesign</h4>
+            <span>3.4× ROAS Improvement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ───────────────────────────────────────────────── -->
+  <section class="testimonials" id="testimonials">
+    <div class="text-center">
+      <div class="section-label">Client Results</div>
+      <h2 class="section-title">What Our <em>Clients Say</em></h2>
+      <div class="divider"></div>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">Vantage completely transformed our lead generation. Within the first week of launching our new landing page, our cost per lead dropped by 58%. Absolutely worth every penny.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">MR</div>
+          <div>
+            <span class="testi-name">Marcus R.</span>
+            <span class="testi-role">CEO, RealPro Investments</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">We had a website that looked outdated and was costing us clients. Vantage delivered a full redesign in under 2 weeks that looks premium and converts like crazy. Game changer.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">SL</div>
+          <div>
+            <span class="testi-name">Sarah L.</span>
+            <span class="testi-role">Owner, Lumina Aesthetics</span>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card fade-up">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-quote">I was spending $8k/month on Google Ads with terrible results. Vantage built me a funnel page that turned that same budget into 3× the leads. Wish I found them sooner.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">DK</div>
+          <div>
+            <span class="testi-name">David K.</span>
+            <span class="testi-role">Partner, Kessler Law Group</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CONTACT / FORM ─────────────────────────────────────────────── -->
+  <section class="contact" id="contact">
+    <div class="contact-inner">
+      <div>
+        <div class="section-label">Get Started</div>
+        <div class="contact-info">
+          <h2>Ready to <em>Stop Losing Leads</em> to a Weak Website?</h2>
+          <div class="divider"></div>
+          <p>Book your free no-obligation strategy call today. We'll review your current web presence, identify opportunities, and show you exactly how we can help — at no cost.</p>
+          <div class="contact-points">
+            <div class="contact-point">
+              <div class="contact-point-icon">📞</div>
+              Free 30-minute strategy call, no strings attached
+            </div>
+            <div class="contact-point">
+              <div class="contact-point-icon">⚡</div>
+              Receive a custom game plan within 24 hours
+            </div>
+            <div class="contact-point">
+              <div class="contact-point-icon">🛡️</div>
+              100% confidential — your business info stays private
+            </div>
+            <div class="contact-point">
+              <div class="contact-point-icon">🎯</div>
+              Tailored specifically to your industry and goals
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-wrap">
+        <div id="form-container">
+          <div class="form-title">Claim Your Free Strategy Call</div>
+          <div class="form-sub">Fill out the form below and we'll be in touch within 24 hours.</div>
+          <form id="lead-form" onsubmit="handleSubmit(event)">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" placeholder="John Smith" required />
+              </div>
+              <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required />
+              </div>
+              <div class="form-group full">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="john@yourbusiness.com" required />
+              </div>
+              <div class="form-group full">
+                <label for="business-type">Business Type *</label>
+                <select id="business-type" name="business-type" required>
+                  <option value="" disabled selected>Select your industry…</option>
+                  <option value="real-estate">Real Estate</option>
+                  <option value="medical-health">Medical / Health</option>
+                  <option value="legal">Legal / Law Firm</option>
+                  <option value="home-services">Home Services</option>
+                  <option value="ecommerce">E-Commerce / Retail</option>
+                  <option value="restaurant-food">Restaurant / Food</option>
+                  <option value="finance">Finance / Insurance</option>
+                  <option value="fitness-wellness">Fitness / Wellness</option>
+                  <option value="automotive">Automotive</option>
+                  <option value="education">Education / Coaching</option>
+                  <option value="saas-tech">SaaS / Technology</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div class="form-group full">
+                <label for="message">What's your biggest challenge right now? (Optional)</label>
+                <textarea id="message" name="message" placeholder="e.g. My website isn't generating leads, I'm running ads but nothing converts…"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="form-submit" id="submit-btn">
+              Get My Free Strategy Call →
+            </button>
+            <p class="form-disclaimer">🔒 Your information is 100% secure and will never be shared.</p>
+          </form>
+        </div>
+        <div class="form-success" id="form-success">
+          <div class="check">✓</div>
+          <h3>You're All Set!</h3>
+          <p>Thank you for reaching out. A member of the Vantage team will contact you within <strong style="color:var(--gold)">24 hours</strong> to schedule your free strategy call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="#" class="nav-logo" style="display:inline-flex;">
+          <div class="logo-mark">
+            <svg viewBox="0 0 60 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="4,4 56,4 38,22 22,22" fill="#1B7A3E"/>
+              <polygon points="10,10 50,10 38,22 22,22" fill="#C8A84B" opacity=".9"/>
+              <polygon points="22,22 38,22 30,48" fill="#0A0A0A"/>
+              <polygon points="22,22 38,22 30,40" fill="#1B1B1B"/>
+            </svg>
+          </div>
+          <div class="nav-logo-text">
+            <span>Vantage Media</span>
+            <span>Consulting</span>
+          </div>
+        </a>
+        <p>We help businesses grow their revenue through high-converting landing pages, professional websites, and performance-driven digital design.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#services">Landing Pages</a></li>
+          <li><a href="#services">Website Design</a></li>
+          <li><a href="#services">Website Redesign</a></li>
+          <li><a href="#services">CRO & Optimization</a></li>
+          <li><a href="#services">Ad Funnel Pages</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#work">Our Work</a></li>
+          <li><a href="#testimonials">Testimonials</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#contact">Free Strategy Call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 <em>Vantage Media Consulting</em>. All rights reserved.</span>
+      <span>Designed to Convert. Built to Perform.</span>
+    </div>
+  </footer>
+
+  <!-- ─── SCRIPTS ────────────────────────────────────────────────────── -->
+  <script>
+    // Nav scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Intersection Observer for fade-up animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Form submission
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('submit-btn');
+      btn.textContent = 'Sending…';
+      btn.disabled = true;
+
+      // Simulate async submission (replace with real endpoint)
+      setTimeout(() => {
+        document.getElementById('form-container').style.display = 'none';
+        document.getElementById('form-success').style.display = 'block';
+      }, 1200);
+    }
+
+    // Phone number auto-formatting
+    document.getElementById('phone').addEventListener('input', function (e) {
+      let v = e.target.value.replace(/\D/g, '');
+      if (v.length >= 10) {
+        v = '+1 (' + v.slice(0,3) + ') ' + v.slice(3,6) + '-' + v.slice(6,10);
+      }
+      e.target.value = v;
+    });
+  </script>
+
+</body>
+</html>

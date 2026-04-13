@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-green:        #1B7A3E;
+  --color-green-dark:   #124F29;
+  --color-green-light:  #23A355;
+  --color-gold:         #C8A84B;
+  --color-gold-light:   #E2C06A;
+  --color-gold-dark:    #9B7E32;
+  --color-vblack:       #080B09;
+  --color-dark:         #0F1410;
+  --color-dark2:        #161D18;
+  --color-vgray:        #8A9490;
+
+  --font-montserrat: "Montserrat", sans-serif;
+  --font-inter:      "Inter", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-inter);
+  background-color: var(--color-vblack);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-dark); }
+::-webkit-scrollbar-thumb { background: var(--color-gold); border-radius: 3px; }
+
+/* Gradient text utility */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #E2C06A, #C8A84B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Pulse animation for nav badge */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.4; transform: scale(1.3); }
+}
+.pulse-dot { animation: pulse-dot 1.8s infinite; }
+
+/* Fade-up animation */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up-visible { animation: fade-up 0.65s ease forwards; }
+
+/* Hero entrance — staggered */
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-in {
+  opacity: 0;
+  animation: hero-in 0.85s cubic-bezier(.16,1,.3,1) forwards;
+}
+
+/* Floating orbs */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-22px); }
+}
+@keyframes float-alt {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50%       { transform: translateY(-14px) rotate(4deg); }
+}
+.animate-float     { animation: float     8s ease-in-out infinite; }
+.animate-float-alt { animation: float-alt 11s ease-in-out 2s infinite; }
+
+/* Glow pulse */
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.45; }
+  50%       { opacity: 0.9; }
+}
+.animate-glow { animation: glow-pulse 3.5s ease-in-out infinite; }
+
+/* Process timeline line draw */
+@keyframes line-grow {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+.animate-line-grow {
+  transform-origin: top center;
+  animation: line-grow 1.4s cubic-bezier(.16,1,.3,1) 0.2s forwards;
+  transform: scaleY(0);
+}
+
+/* Spin slow (decorative ring) */
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 18s linear infinite; }
+
+/* Counter number pop */
+@keyframes pop-in {
+  0%   { opacity: 0; transform: scale(0.7); }
+  70%  { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+.animate-pop { animation: pop-in 0.5s cubic-bezier(.16,1,.3,1) forwards; }
+
+/* Testimonials marquee — scrolls left-to-right */
+@keyframes marquee-ltr {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 28s linear infinite;
+}
+.marquee-track:hover { animation-play-state: paused; }
